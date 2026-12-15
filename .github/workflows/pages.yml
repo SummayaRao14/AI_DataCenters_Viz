@@ -20,8 +20,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci && npm run build
+        working-directory: "AI-Datacenters-Dashboard"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: "AI-Datacenters-Dashboard"
+          path: "AI-Datacenters-Dashboard/out"
       - id: deployment
         uses: actions/deploy-pages@v4
+
